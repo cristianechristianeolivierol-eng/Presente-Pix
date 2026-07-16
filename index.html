@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presente Via Pix</title>
+    <style>
+        /* Reseta as margens e centraliza o conteúdo na tela */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            background-color: #f4f4f4; /* Cor de fundo caso a tela seja muito larga */
+            font-family: sans-serif;
+        }
+
+        /* Container principal com proporção 9:16 (Story do Instagram) */
+        .container {
+            position: relative;
+            width: 100vw;
+            max-width: 450px; /* Limita a largura no computador para não esticar demais */
+            aspect-ratio: 9 / 16;
+            background-image: url('pix.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+
+        /* Estilo do botão Copiar Pix */
+        .btn-copiar {
+            position: absolute;
+            /* A altura de 88% posiciona o botão abaixo do QR Code e do Nome */
+            /* Você pode alterar esse número para subir ou descer o botão */
+            top: 86%; 
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #72935e;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            text-transform: uppercase;
+            transition: background-color 0.2s;
+        }
+
+        .btn-copiar:hover {
+            background-color: #5c794a;
+        }
+
+        /* Estilo da mensagem de PIX COPIADO */
+        .msg-copiado {
+            position: absolute;
+            top: calc(86% + 55px); /* Posiciona logo abaixo do botão */
+            left: 50%;
+            transform: translateX(-50%);
+            color: #72935e;
+            font-weight: bold;
+            font-size: 14px;
+            letter-spacing: 1px;
+            display: none; /* Fica escondido até o clique */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Botão de Copiar -->
+        <button class="btn-copiar" onclick="copiarPix()">Copiar Pix</button>
+        <!-- Mensagem de Sucesso -->
+        <div id="mensagem" class="msg-copiado">PIX COPIADO</div>
+    </div>
+
+    <script>
+        function copiarPix() {
+            // Chave PIX a ser copiada
+            const chavePix = "098.603.436-32";
+            
+            // Função do navegador para copiar para a área de transferência
+            navigator.clipboard.writeText(chavePix).then(() => {
+                const msg = document.getElementById('mensagem');
+                
+                // Mostra a mensagem
+                msg.style.display = 'block';
+                
+                // Esconde a mensagem depois de 3 segundos
+                setTimeout(() => {
+                    msg.style.display = 'none';
+                }, 3000);
+            }).catch(err => {
+                console.error('Erro ao copiar: ', err);
+                alert('Não foi possível copiar o Pix. Tente selecionar o texto manualmente.');
+            });
+        }
+    </script>
+</body>
+</html>
